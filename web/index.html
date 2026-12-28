@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>PM Vishwakarma Enrollment &amp; Benefit Tracker · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> PM Vishwakarma Tracker <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Crafts &amp; artisans · India</p>
+    <h1>PM Vishwakarma enrollment and benefit tracker</h1>
+    <p class="lede">For each artisan: a pre-check against the scheme's published exclusions, the documents to bring to the CSC, and a record of every stage from enrolment to the second loan tranche. It says what to do next, what is missing, and where an application has stalled.</p>
+    <div class="who">
+      <span class="pill">Artisans in the 18 trades, CSC VLEs, NGO facilitators</span>
+      <span class="pill reg">PM Vishwakarma Scheme (Ministry of MSME), 2023-24 to 2027-28</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <p class="openwarn" role="note"><strong>Before enrolling anyone:</strong> the scheme's 30 lakh registration target has been met. The portal shows no closing notice, but this tool could not confirm that new applicants are still accepted. Ask at the CSC first.</p>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="board" aria-pressed="true">Artisans</button>
+    <button type="button" data-tab="profile" aria-pressed="false">Add or edit an artisan</button>
+    <button type="button" data-tab="file" aria-pressed="false">Artisan file</button>
+    <button type="button" data-tab="prefill" aria-pressed="false">CSC pre-fill sheet</button>
+    <button type="button" data-tab="figures" aria-pressed="false">Scheme figures</button>
+    <button type="button" data-tab="about" aria-pressed="false">About &amp; data</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── board ───────── -->
+  <section class="card panel" id="panel-board">
+    <h2>Every artisan, the ones needing action first</h2>
+    <div class="counts" id="board-counts"></div>
+    <div id="board-list"></div>
+    <p class="empty" id="board-empty" hidden>No artisans yet. Add one under <strong>Add or edit an artisan</strong>. The worked example on this tool's explainer page shows what a filled-in file looks like; its figures are made up.</p>
+    <p class="note">Stalled means a stage has been waiting longer than the number of days set under Scheme figures (60 by default). No official timeline exists for any stage, so stalled is a prompt to follow up, not a breach.</p>
+  </section>
+
+  <!-- ───────── profile ───────── -->
+  <section class="card panel" id="panel-profile" hidden>
+    <h2 id="profile-title">Add an artisan</h2>
+    <form id="profile-form" novalidate>
+      <input type="hidden" id="p-id">
+      <h3 class="sub">Who</h3>
+      <div class="row2">
+        <div class="field"><label for="p-name">Name, as on Aadhaar</label><div class="inp"><input id="p-name" autocomplete="off" placeholder="e.g. full name"></div></div>
+        <div class="field"><label for="p-trade">Trade</label><select id="p-trade"></select></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="p-dob">Date of birth</label><div class="inp"><input type="date" id="p-dob"></div></div>
+        <div class="field"><label for="p-village">Village or ward</label><div class="inp"><input id="p-village" autocomplete="off"></div></div>
+        <div class="field"><label for="p-spouse">Spouse's name <span class="hint">to catch two of one family</span></label><div class="inp"><input id="p-spouse" autocomplete="off"></div></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="p-ration">Ration card number</label><div class="inp"><input id="p-ration" autocomplete="off"></div></div>
+        <div class="field"><label for="p-mobile">Mobile linked to Aadhaar</label><div class="inp"><input id="p-mobile" inputmode="tel" autocomplete="off" placeholder="10 digits"></div></div>
+        <div class="field"><label for="p-ifsc">Bank IFSC</label><div class="inp"><input id="p-ifsc" autocomplete="off" placeholder="e.g. ABCD0123456"></div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="p-bank">Bank and branch</label><div class="inp"><input id="p-bank" autocomplete="off"></div></div>
+        <div class="field"><label for="p-notes">Notes</label><div class="inp"><input id="p-notes" autocomplete="off"></div></div>
+      </div>
+      <p class="hint">No Aadhaar number and no bank account number are kept here. The CSC reads the card and the passbook in front of it.</p>
+
+      <h3 class="sub">Eligibility questions <span class="hint">leave blank until asked; a blank never counts as a pass</span></h3>
+      <div class="qgrid" id="questions"></div>
+      <div class="row3" id="loan-fields">
+        <div class="field"><label for="p-loan-scheme">Which scheme</label>
+          <select id="p-loan-scheme">
+            <option value="">Not recorded</option>
+            <option value="pmegp">PMEGP</option>
+            <option value="svanidhi">PM SVANidhi</option>
+            <option value="mudra">Mudra</option>
+            <option value="other">Another Central or State self-employment credit scheme</option>
+          </select></div>
+        <div class="field"><label for="p-loan-on">Date the loan was availed</label><div class="inp"><input type="date" id="p-loan-on"></div></div>
+        <div class="field"><label for="p-loan-repaid">Fully repaid?</label>
+          <select id="p-loan-repaid"><option value="">Not answered</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+      </div>
+
+      <h3 class="sub">Documents ready for the CSC</h3>
+      <div class="qgrid" id="documents"></div>
+
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save artisan</button>
+        <button class="btn ghost" type="button" id="p-new">Start a new artisan</button>
+        <button class="btn ghost" type="button" id="p-delete" hidden>Delete this artisan</button>
+      </div>
+      <p class="note">An artisan can be deleted only while their benefit log is empty. Once a stage is recorded, the record stays.</p>
+    </form>
+  </section>
+
+  <!-- ───────── artisan file ───────── -->
+  <section class="card panel" id="panel-file" hidden>
+    <h2>Artisan file</h2>
+    <div class="field pick"><label for="file-pick">Artisan</label><select id="file-pick"></select></div>
+    <p class="empty" id="file-empty">Choose an artisan to see their stage, next action and benefits.</p>
+    <div id="file-body" hidden>
+      <div class="verdict" id="next-box"></div>
+      <div id="lookalikes"></div>
+      <div id="warnings"></div>
+
+      <h3 class="sub">Stages</h3>
+      <ol class="stages" id="stages"></ol>
+
+      <h3 class="sub">Eligibility pre-check</h3>
+      <p class="hint" id="elig-on"></p>
+      <ul class="reasons" id="findings"></ul>
+
+      <h3 class="sub">Second loan tranche: conditions</h3>
+      <ul class="reasons" id="loan2"></ul>
+
+      <h3 class="sub">Stipend and toolkit: stated figure against what was received</h3>
+      <p class="hint">A difference is a question to ask the training centre or the DPMU, not a sum the tool says is owed.</p>
+      <div id="money"></div>
+
+      <h3 class="sub">Digital transaction incentive</h3>
+      <p class="hint" id="digital-sum"></p>
+      <div id="digital"></div>
+
+      <h3 class="sub" id="record-title">Record a stage</h3>
+      <form id="event-form" novalidate>
+        <p class="correcting" id="correcting" hidden></p>
+        <div class="row2">
+          <div class="field"><label for="e-kind">What happened</label><select id="e-kind"></select></div>
+          <div class="field"><label for="e-on">On what date <span class="hint">as on the paper or SMS</span></label>
+            <div class="inp withbtn"><input type="date" id="e-on"><button type="button" class="btn ghost small" id="e-today">Today</button></div></div>
+        </div>
+        <div class="row3">
+          <div class="field" id="f-outcome" hidden><label for="e-outcome">Outcome</label><select id="e-outcome"></select></div>
+          <div class="field" id="f-days" hidden><label for="e-days">Days attended</label><div class="inp"><input id="e-days" inputmode="numeric" autocomplete="off"></div></div>
+          <div class="field" id="f-month" hidden><label for="e-month">Month <span class="hint">YYYY-MM</span></label><div class="inp"><input type="month" id="e-month" placeholder="YYYY-MM"></div></div>
+          <div class="field" id="f-count" hidden><label for="e-count">Digital transactions that month</label><div class="inp"><input id="e-count" inputmode="numeric" autocomplete="off"></div></div>
+          <div class="field" id="f-amount" hidden><label for="e-amount" id="e-amount-label">Amount</label><div class="inp has-pre"><span class="pre">Rs</span><input id="e-amount" inputmode="decimal" autocomplete="off" placeholder="leave blank if not known"></div></div>
+        </div>
+        <div class="row2">
+          <div class="field" id="f-reason"><label for="e-reason" id="e-reason-label">Reason given (for a rejection)</label><div class="inp"><input id="e-reason" autocomplete="off"></div></div>
+          <div class="field"><label for="e-ref">Reference <span class="hint">application, voucher or loan number</span></label><div class="inp"><input id="e-ref" autocomplete="off"></div></div>
+        </div>
+        <div class="field"><label for="e-note">Note</label><div class="inp"><input id="e-note" autocomplete="off"></div></div>
+        <div class="btnrow">
+          <button class="btn primary" type="submit" id="e-submit">Add to the log</button>
+          <button class="btn ghost" type="button" id="e-cancel" hidden>Cancel the correction</button>
+        </div>
+      </form>
+
+      <h3 class="sub">Benefit log</h3>
+      <p class="hint">Entries are never edited or deleted. A correction is a new entry that supersedes the old one; both stay, and the old one is struck through. The date is what the artisan or the paper says; "recorded" is when it was typed in.</p>
+      <ol class="log" id="log"></ol>
+    </div>
+  </section>
+
+  <!-- ───────── pre-fill sheet ───────── -->
+  <section class="card panel" id="panel-prefill" hidden>
+    <h2>CSC pre-fill sheet</h2>
+    <div class="field pick"><label for="prefill-pick">Artisan</label><select id="prefill-pick"></select></div>
+    <p class="empty" id="prefill-empty">Choose an artisan to prepare the sheet they take to the CSC.</p>
+    <div id="prefill-body" hidden>
+      <div class="sheet" id="sheet"></div>
+      <div class="btnrow"><button class="btn primary" type="button" id="print-sheet">Print the sheet</button></div>
+    </div>
+    <p class="note">This is this tool's own working checklist, laid out to save time at the counter. It is not the official registration form, which the CSC operator fills in on the portal after biometric authentication.</p>
+  </section>
+
+  <!-- ───────── figures ───────── -->
+  <section class="card panel" id="panel-figures" hidden>
+    <h2>Scheme figures</h2>
+    <p class="hint">Every figure the tool calculates with, with its source and the date it was read. Change one only when you have the order or circular that changes it. Expected stipends and incentives already in the log keep the figure in force when they were recorded.</p>
+    <form id="figures-form" novalidate>
+      <div id="figures"></div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save figures</button>
+        <button class="btn ghost" type="button" id="figures-reset">Put back the published figures</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ───────── about ───────── -->
+  <section class="card panel" id="panel-about" hidden>
+    <h2>About this tool and your data</h2>
+    <div class="prose">
+      <p><strong>Where the data is.</strong> One file on this machine: <code id="data-file"></code>. It is written with owner-only permissions, so only your user account on this computer (and an administrator) can read it. It holds names, dates of birth, mobile numbers, ration card numbers, bank names and IFSC codes. Nothing is sent anywhere: the tool makes no network call and has no link to the scheme's portal. Back it up by copying that one file.</p>
+      <p><strong>What it does not do.</strong> It does not enrol anyone, does not talk to the PM Vishwakarma portal, and cannot see where an application really is. It knows only what you record. Its pre-check is not a decision on eligibility: the Gram Panchayat or ULB, the District Implementation Committee and the Screening Committee decide. It does not decide a loan; the bank does.</p>
+      <p><strong>Rules not confirmed.</strong> The catalog entry this tool was built from says income-tax payers are excluded. The official portal and the PIB backgrounder of 16 September 2025 do not say so, so the tool asks the question and tells you to check at the CSC. The same goes for repaid Mudra and PM SVANidhi borrowers inside the five years.</p>
+      <p><strong>Related Open MSME tools.</strong> <a href="https://sreenivas-sadhu-prabhakara.github.io/india-artisan-formalization-navigator/">India Artisan Formalization Navigator</a> for Udyam and other registrations, and <a href="https://sreenivas-sadhu-prabhakara.github.io/artisan-payment-wage-ledger/">Artisan Payment &amp; Wage Ledger</a> for paying artisans.</p>
+    </div>
+  </section>
+
+  <footer class="foot">Part of Open MSME. MIT licence. Figures from <span class="mono">pmvishwakarma.gov.in</span>, read 29 December 2026.</footer>
+</main>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

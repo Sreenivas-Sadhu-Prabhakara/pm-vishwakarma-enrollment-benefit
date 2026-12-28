@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>PM Vishwakarma Enrollment &amp; Benefit Tracker · Open MSME</title>
+<meta name="description" content="A free, offline tool for artisans and CSC or NGO facilitators: a pre-check against the PM Vishwakarma scheme's published exclusions, the documents for CSC enrolment, and a stage-by-stage record from registration to the second loan tranche that names the next action for every artisan.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> PM Vishwakarma Tracker <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Crafts &amp; artisans · India</p>
+    <h1>PM Vishwakarma enrollment and benefit tracker</h1>
+    <p class="lede">PM Vishwakarma is an eligibility gate followed by a chain of benefits: certificate and ID card, basic training with a stipend, a toolkit e-voucher, two loan tranches and a digital-transaction incentive. Artisans rarely know which stage they are at, what unlocks next, or why a benefit has stalled. This tool keeps one file per artisan and answers those three questions.</p>
+    <div class="who">
+      <span class="pill">Artisans in the 18 trades · CSC VLEs · NGO facilitators</span>
+      <span class="pill reg">PM Vishwakarma Scheme (Ministry of MSME), 2023-24 to 2027-28</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <p class="note"><strong>Before enrolling anyone:</strong> the scheme's 30 lakh registration target has been met. The official portal shows no closing notice, but we could not confirm that new applicants are still accepted. Ask at the CSC first. The tool says this on every pre-check.</p>
+
+    <h2>What it does</h2>
+    <p><strong>A pre-check, not a verdict.</strong> Each artisan's answers are checked against the scheme's published exclusions: one of the 18 trades, working with hands and tools, self-employed in the unorganised sector, 18 or older on the date of registration, nobody in the family in government service, only one member of a family, and no loan under a similar Central or State credit scheme (PMEGP, PM SVANidhi, Mudra) in the past five years. Every rule is shown with its outcome and source. An unanswered question means no verdict. The best result the tool ever gives is "no exclusion found in these answers". Eligibility is decided by the three-stage verification after enrolment, never by this tool.</p>
+    <p><strong>Two of a family, typed two ways.</strong> Ration card numbers, names, spouse names and villages are compared with case, spaces and punctuation removed. A possible family member already in the register is shown on both files and turns the pre-check into "ask at the CSC".</p>
+    <p><strong>Documents and a pre-fill sheet.</strong> The tool tracks the four things the CSC asks for (Aadhaar, an Aadhaar-linked mobile, bank details, a ration card or family details) and prints a one-page sheet to take to the counter. The sheet is this tool's own working checklist, not the official form.</p>
+    <p><strong>A stage tracker that names the next action.</strong> Registration, Gram Panchayat or ULB verification, District Implementation Committee, Screening Committee, certificate and ID card, skill verification, basic training, toolkit voucher issued and redeemed, then the optional first loan, advanced training and second loan. For each artisan the tool says what to do next, what is missing, or how long the application has waited at which stage. A rejection stops the chain and shows the reason.</p>
+    <p><strong>The money, against the stated figures.</strong> The expected stipend (days × Rs 500), the toolkit voucher (up to Rs 15,000), and the digital incentive (Re 1 per transaction, up to 100 a month) are each compared with what was recorded as received. A difference is shown as a question to ask, not a sum owed.</p>
+    <p><strong>A log that cannot be rewritten.</strong> Entries are never edited or deleted. A correction is a new entry that supersedes the old one. Both stay, the old one struck through. Each entry keeps the rate in force when it was made, so revising a scheme figure later cannot change what an old entry was expected to pay.</p>
+
+    <h2>Worked example (made up)</h2>
+    <p>The names, dates and amounts below are invented to show the arithmetic. Do not copy them.</p>
+    <pre tabindex="0">Sample Potter, registered at the CSC on 2025-01-06 (age 36 that day)
+  basic training     6 days  x Rs 500      = Rs 3,000.00 expected
+                     recorded as received    Rs 2,500.00  -> difference Rs 500.00, ask
+  digital, 2026-10   137 transactions, cap 100 -> 100 x Re 1 = Rs 100.00 (37 earn nothing)
+  digital, 2026-11    64 transactions          ->  64 x Re 1 = Rs  64.00, Rs 0 credited
+                     expected Rs 164.00, credited Rs 100.00
+  first loan         Rs 1,00,000 disbursed 2026-05-02
+  second loan gate   first tranche availed .............. met
+                     account standard (recorded 2026-12-01) met
+                     digital transactions adopted ........ met
+                     6 months after 2026-05-02 = 2026-11-02 met (bank-stated)
+  next action        every condition for the second tranche is met on the record;
+                     apply at the bank, which decides</pre>
+
+    <h2>The rules it uses</h2>
+    <ul>
+      <li><strong>Benefits and figures:</strong> Rs 500 per training day; toolkit incentive up to Rs 15,000; first loan up to Rs 1 lakh over 18 months and second up to Rs 2 lakh over 30 months, at 5%; Re 1 per digital transaction for up to 100 transactions a month. Source: the official portal <code>pmvishwakarma.gov.in</code>, read 29 December 2026.</li>
+      <li><strong>Eligibility and the second tranche conditions:</strong> PIB backgrounder "PM Vishwakarma Scheme: Honouring Heritage, Powering Progress", 16 September 2025.</li>
+      <li><strong>Six months between tranches, and "fully repaid":</strong> stated by Indian Bank's PM Vishwakarma product page, not the portal. The tool labels it bank-stated and lets you set it to 0.</li>
+      <li><strong>Documents and the three-stage verification:</strong> SIDBI's PM Vishwakarma FAQ (8 October 2026).</li>
+      <li><strong>Not confirmed:</strong> some explainers say income-tax payers are excluded, and some versions of the guidelines are said to let fully repaid Mudra or PM SVANidhi borrowers in. Neither is on the portal or in the PIB text, so the tool asks the question and says to check at the CSC. It never excludes on either.</li>
+    </ul>
+    <p>Every figure is editable under <strong>Scheme figures</strong>. A changed figure is flagged in the interface.</p>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre tabindex="0">go build -o pm-vishwakarma-enrollment-benefit .
+./pm-vishwakarma-enrollment-benefit
+# choose a port or a data file
+./pm-vishwakarma-enrollment-benefit -addr 127.0.0.1:8137 -data ~/vishwakarma.json
+# the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. It binds to the loopback address only.</p>
+
+    <h2>What it stores, and who can read it</h2>
+    <p>One JSON file at the <code>-data</code> path, written atomically with owner-only permissions: your user account on that computer and an administrator can read it, nobody else. It holds names, dates of birth, villages, spouse names, ration card numbers, mobile numbers, bank names and IFSC codes. It holds <strong>no Aadhaar number and no bank account number</strong>, because the CSC reads those from the card and the passbook. The tool makes no network call of any kind and has no link to the scheme's portal. A damaged or empty data file is refused at start-up, never opened as an empty register.</p>
+
+    <h2>What it does not do</h2>
+    <ul>
+      <li>It does not enrol anyone and cannot see the portal. It knows only what you record.</li>
+      <li>It does not decide eligibility or a loan. The verification committees and the bank do.</li>
+      <li>No official timeline exists for any stage. "Stalled" means waiting longer than a number of days you choose (60 by default).</li>
+      <li>It does not sync between devices. One machine, one data file.</li>
+    </ul>
+
+    <h2>Related tools</h2>
+    <p><a href="https://sreenivas-sadhu-prabhakara.github.io/india-artisan-formalization-navigator/">India Artisan Formalization Navigator</a> for Udyam and the other registrations, and <a href="https://sreenivas-sadhu-prabhakara.github.io/artisan-payment-wage-ledger/">Artisan Payment &amp; Wage Ledger</a> for paying artisans.</p>
+  </div>
+
+  <footer class="foot">Part of <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME</a>. MIT licence. Free and open source.</footer>
+</main>
+<script src="assets/ui.js"></script>
+</body>
+</html>

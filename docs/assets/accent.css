@@ -1,0 +1,8 @@
+/* PM Vishwakarma Enrollment & Benefit Tracker: one accent, a deep violet.
+   --tool fills buttons and borders, --tool-text colours type, which needs
+   more contrast on dark backgrounds than a fill does. */
+:root { --tool:#6d28d9; --tool-text:#6d28d9; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --tool:#7c4ddb; --tool-text:#c4b5fd; } }
+:root[data-theme="dark"] { --tool:#7c4ddb; --tool-text:#c4b5fd; }
+/* The name and the two links do not fit one phone-width line: let the name wrap. */
+@media (max-width: 480px) { .topbar .brand { white-space: normal; font-size: .85rem; line-height: 1.2; min-width: 0; } }

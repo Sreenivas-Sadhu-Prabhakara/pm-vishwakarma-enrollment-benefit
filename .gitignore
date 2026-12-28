@@ -1,0 +1,17 @@
+# the built binary
+/pm-vishwakarma-enrollment-benefit
+/pm-vishwakarma-enrollment-benefit.exe
+
+# the register: artisans' personal details, never commit it
+*-data.json
+*-data.json.tmp-*
+
+# scratch and test output
+.tmp/
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
