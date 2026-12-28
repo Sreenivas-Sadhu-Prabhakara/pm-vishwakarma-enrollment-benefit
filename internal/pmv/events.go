@@ -204,8 +204,8 @@ func buildEvent(in EventInput, params Params, today Date) (Event, error) {
 				FormatRupees(ev.AmountPaise), FormatRupees(limit))
 		}
 	}
-	if (ev.Kind == KLoan1 || ev.Kind == KLoan2) && !ev.HasAmount {
-		return Event{}, fmt.Errorf("give the amount disbursed")
+	if (ev.Kind == KLoan1 || ev.Kind == KLoan2) && (!ev.HasAmount || ev.AmountPaise == 0) {
+		return Event{}, fmt.Errorf("give the amount disbursed, more than nought")
 	}
 	return ev, nil
 }

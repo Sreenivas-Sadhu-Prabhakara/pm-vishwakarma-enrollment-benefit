@@ -1,9 +1,11 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -48,8 +50,15 @@ func OpenStore(path string) (*Store, error) {
 		return nil, fmt.Errorf("the data file %s is empty: put your backup copy in its place, or delete the file to start a new register", absolute)
 	}
 	loaded := pmv.New()
-	if err := json.Unmarshal(raw, loaded); err != nil {
-		return nil, fmt.Errorf("the data file %s is not valid JSON: %w", absolute, err)
+	// Unknown fields mean another tool's file: opening it as an empty register would overwrite it on the first save.
+	dec := json.NewDecoder(bytes.NewReader(raw))
+	dec.DisallowUnknownFields()
+	err = dec.Decode(loaded)
+	if err == nil && dec.Decode(&json.RawMessage{}) != io.EOF {
+		err = errors.New("there is more after the register")
+	}
+	if err != nil {
+		return nil, fmt.Errorf("the data file %s is not this tool's register (damaged, cut off or another program's file): %w", absolute, err)
 	}
 	loaded.Normalise()
 	s.register = loaded

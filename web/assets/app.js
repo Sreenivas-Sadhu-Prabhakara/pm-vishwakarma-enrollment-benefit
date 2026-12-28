@@ -513,7 +513,8 @@
         left.appendChild(el("div", "changed", "Changed by you from the published " + figureValue(fig, state.defaults) + ". Keep the order that changed it."));
       }
       row.appendChild(left);
-      var inp = el("input"); inp.id = "fig-" + fig.key; inp.value = figureValue(fig, state.params);
+      // Filled without grouping commas, because readFigure refuses a comma: a grouped value could never be saved.
+      var inp = el("input"); inp.id = "fig-" + fig.key; inp.value = figureValue(fig, state.params).replace(/,/g, "");
       inp.inputMode = fig.unit === "paise" ? "decimal" : "numeric"; inp.autocomplete = "off";
       var wrap = el("div", "inp"); wrap.appendChild(inp);
       row.appendChild(wrap);

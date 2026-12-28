@@ -192,6 +192,10 @@ func (r *Register) Append(in EventInput, now time.Time) (Event, error) {
 	if err != nil {
 		return Event{}, err
 	}
+	// A correction fixes what was typed, not the scheme figure the original was owed at.
+	if target != nil && !ev.Void && target.Kind == ev.Kind {
+		ev.RatePaise, ev.Cap = target.RatePaise, target.Cap
+	}
 
 	// A second entry for a once-only stage, or for a month already counted,
 	// must be a correction of the first.

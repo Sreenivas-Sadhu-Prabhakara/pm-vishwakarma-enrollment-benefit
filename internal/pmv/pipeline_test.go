@@ -342,3 +342,33 @@ func TestBoardPutsStalledFirst(t *testing.T) {
 		t.Fatalf("%+v", rows)
 	}
 }
+
+// Review: a correction typed after a scheme figure changed re-snapshotted the
+// new figure, so a 5-day training at Rs 500 corrected to 6 days expected
+// Rs 3,600 and showed Rs 600 more as a gap than was ever owed.
+func TestCorrectionKeepsTheOriginalsRateAndCap(t *testing.T) {
+	r, id := setup(t)
+	train := must(t, r, EventInput{Artisan: id, Kind: KBasicTraining, On: "2026-06-10", Days: "5", Amount: "2,500"})
+	month := must(t, r, EventInput{Artisan: id, Kind: KDigitalMonth, Month: "2026-11", Count: "120", Amount: "100"})
+	r.Params.StipendPerDayPaise, r.Params.DigitalPerTxnPaise, r.Params.DigitalMonthlyCap = 600_00, 2_00, 50
+	must(t, r, EventInput{Artisan: id, Kind: KBasicTraining, On: "2026-06-10", Days: "6", Amount: "2,500", Supersedes: train.Seq})
+	must(t, r, EventInput{Artisan: id, Kind: KDigitalMonth, Month: "2026-11", Count: "130", Amount: "100", Supersedes: month.Seq})
+	pl := file(t, r, id).Pipeline
+	if m := pl.Money[0]; m.Expected != "Rs 3,000.00" || m.GapPaise != 500_00 {
+		t.Fatalf("stipend after a late correction: %+v", m)
+	}
+	if d := pl.Digital[0]; d.Counted != 100 || d.Expected != "Rs 100.00" {
+		t.Fatalf("digital month after a late correction: %+v", d)
+	}
+}
+
+// Review: a Rs 0 disbursement was accepted and then counted as "first tranche
+// availed", opening the second-tranche gate and its six-month clock.
+func TestLoanDisbursementMustBeMoreThanNought(t *testing.T) {
+	r, id := setup(t)
+	for _, k := range []Kind{KLoan1, KLoan2} {
+		if _, err := r.Append(EventInput{Artisan: id, Kind: k, On: "2026-10-01", Amount: "0"}, now); err == nil {
+			t.Errorf("%s of Rs 0 was accepted", k)
+		}
+	}
+}

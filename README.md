@@ -35,6 +35,7 @@ Artisans in the 18 PM Vishwakarma trades, and the CSC village-level entrepreneur
 | Eligibility | hands and tools; one of the 18 trades; unorganised sector, self-employed; 18+ on the date of registration; engaged in the trade on that date; no loan under a similar Central/State credit scheme (e.g. PMEGP, PM SVANidhi, Mudra) in the past 5 years; one member per family (husband, wife, unmarried children); no one in the family in government service | portal; PIB 16 Sep 2025 | 2026-12-29 |
 | Documents | Aadhaar with linked mobile, bank account details, ration card where available | SIDBI FAQ (published 8 Oct 2026) | 2026-12-29 |
 | Verification | Gram Panchayat/ULB → District Implementation Committee → Screening Committee | SIDBI FAQ | 2026-12-29 |
+| No fee at the CSC for enrolment (printed on the pre-fill sheet) | "no fee is required to be paid to the CSC for enrolment" | SIDBI FAQ (published 8 Oct 2026) | 2026-12-29 |
 | Registration target met; open to new applicants? | **not confirmed**; the tool tells the user to ask at the CSC | law check of 22 Dec 2026, portal | 2026-12-22 |
 | Income-tax payers excluded | **not found in any official source**; asked, never applied as an exclusion | (media explainers only) | 2026-12-29 |
 | Repaid Mudra / PM SVANidhi borrowers allowed inside 5 years | **not confirmed**; gives "ask at the CSC" | not on the portal | 2026-12-29 |

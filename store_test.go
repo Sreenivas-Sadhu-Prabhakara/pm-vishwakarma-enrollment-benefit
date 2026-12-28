@@ -61,3 +61,27 @@ func TestFailedWriteChangesNothingAndSavesSurviveRestart(t *testing.T) {
 		t.Fatalf("a failed save stayed in memory: %d artisans", count(s))
 	}
 }
+
+// Review: a JSON file from another program opened as an empty register, and
+// the first save would have replaced it.
+func TestForeignDataFileIsRefused(t *testing.T) {
+	for name, content := range map[string]string{"other tool": `{"lots":[],"entries":[]}`, "trailing": `{"artisans":[]} {}`} {
+		path := filepath.Join(t.TempDir(), "register.json")
+		if err := os.WriteFile(path, []byte(content), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := OpenStore(path); err == nil {
+			t.Errorf("%s data file opened as a register", name)
+		}
+	}
+	s, err := OpenStore(filepath.Join(t.TempDir(), "register.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := s.Write(func(r *pmv.Register) error { _, err := r.PutArtisan(pmv.Profile{Name: "Test"}); return err }); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := OpenStore(s.Path()); err != nil {
+		t.Fatalf("the tool's own file was refused: %v", err)
+	}
+}

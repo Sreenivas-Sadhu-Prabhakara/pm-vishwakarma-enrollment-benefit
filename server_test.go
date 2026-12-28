@@ -92,3 +92,16 @@ func TestUnknownFieldsAndBadParamsAreRefused(t *testing.T) {
 		t.Fatalf("params = %d %s", rec.Code, rec.Body)
 	}
 }
+
+// Review: the Scheme figures form filled its inputs as "15,000.00" and its own
+// reader refuses commas, so no figure could be saved without retyping every
+// money field. The inputs must be filled without grouping.
+func TestFiguresFormIsFilledWithoutCommas(t *testing.T) {
+	js, err := webFiles.ReadFile("web/assets/app.js")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(js), `inp.value = figureValue(fig, state.params).replace(/,/g, "")`) {
+		t.Fatal("the figures inputs are filled with grouped rupees that readFigure refuses")
+	}
+}
